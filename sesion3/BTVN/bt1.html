@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      
+      let totalBorrows = 0;
+
+      
+      let numBorrows = parseInt(prompt("Hôm nay có bao nhiêu lượt mượn sách?"));
+
+      
+      if (isNaN(numBorrows) || numBorrows <= 0) {
+        console.log("Số lượt mượn không hợp lệ.");
+      } else {
+       
+        for (let i = 1; i <= numBorrows; i++) {
+          console.log(`--- Nhập thông tin lượt mượn thứ ${i} ---`);
+
+          let borrowerName = prompt(`Lượt ${i}: Tên người mượn?`);
+          let bookName = prompt(`Lượt ${i}: Tên sách?`);
+          let borrowDays = parseInt(prompt(`Lượt ${i}: Số ngày mượn (1-30)?`));
+
+          
+          if (borrowDays > 14) {
+            console.log(
+              `Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày) - Người mượn: ${borrowerName}, Sách: ${bookName}`,
+            );
+          } else if (borrowDays > 0) {
+            console.log(
+              `Mượn thành công - Người mượn: ${borrowerName}, Sách: ${bookName}`,
+            );
+          } else {
+            console.log("Số ngày mượn không hợp lệ.");
+          }
+
+          totalBorrows++;
+        }
+
+        
+        console.log("==============================");
+        console.log(`Tổng số lượt mượn trong ngày: ${totalBorrows}`);
+      }
+    </script>
+  </body>
+</html>
